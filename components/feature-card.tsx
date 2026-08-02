@@ -1,0 +1,1 @@
+export function FeatureCard({ number, title, copy }: { number: string; title: string; copy: string }) { return <div className="bg-panel p-6 sm:p-7"><div className="font-mono text-xs text-lime">{number}</div><h3 className="mt-12 text-lg font-medium text-ink">{title}</h3><p className="mt-3 text-sm leading-6 text-muted">{copy}</p></div>; }

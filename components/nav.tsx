@@ -1,0 +1,5 @@
+import Link from "next/link";
+
+export function Nav() {
+  return <header className="relative z-10 border-b border-line"><div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 sm:px-10"><Link href="/" className="flex items-center gap-3 font-semibold tracking-tight"><span className="flex h-7 w-7 items-center justify-center rounded-md bg-lime font-mono text-sm font-bold text-[#11120f]">A</span>AuthLint</Link><nav className="hidden items-center gap-7 text-sm text-muted md:flex"><Link href="/docs" className="transition hover:text-ink">Docs</Link><Link href="/docs/getting-started" className="transition hover:text-ink">Getting started</Link><Link href="/roadmap" className="transition hover:text-ink">Roadmap</Link><a href="https://github.com/authlint/authlint" className="transition hover:text-ink">GitHub ↗</a></nav><Link href="/docs/getting-started" className="rounded-full border border-line px-4 py-2 text-xs font-semibold text-ink transition hover:border-muted">Get started</Link></div></header>;
+}
