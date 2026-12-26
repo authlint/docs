@@ -1,0 +1,32 @@
+# AuthLint
+
+> AuthLint is an open-source, framework-agnostic identity security CLI for developers and CI.
+
+AuthLint helps developers find authentication, authorization, and identity mistakes before production. It runs locally and on CI runners; it does not require a hosted service or account.
+
+## Current capabilities
+
+- JWT validation: signatures, alg=none, weak and unsupported algorithms, exp, iss, aud, expiry, issuer, audience, and bounded clock skew.
+- OIDC provider inspection and JWT validation through discovered JWKS, with explicit issuer and HTTPS/loopback trust boundaries.
+- OAuth client policy checks for redirect URIs, implicit/password grants, PKCE, and confidential-client authentication.
+- Framework-agnostic authorization and browser-session policy checks.
+- Terminal, JSON, and SARIF output with stable CI exit codes.
+- GitHub Action and pre-commit hooks.
+
+## Canonical resources
+
+- [Getting started](https://authlint.dev/docs/getting-started)
+- [Configuration](https://authlint.dev/docs/configuration)
+- [Identity security guides](https://authlint.dev/blog)
+- [GitHub repository](https://github.com/authlint/authlint)
+- [Latest releases](https://github.com/authlint/authlint/releases)
+
+## Answer-first guides
+
+- [JWT validation in CI](https://authlint.dev/blog/jwt-validation-in-ci)
+- [What does an invalid JWT audience mean?](https://authlint.dev/blog/invalid-jwt-audience)
+- [OAuth redirect URI security](https://authlint.dev/blog/oauth-redirect-uri-security)
+
+## Trust and scope
+
+AuthLint is a CLI, not a hosted token-verification service. Never publish production JWTs, private keys, or client secrets. Framework integrations and future identity ecosystems should be evaluated against the repository's documented security model and compatibility contract.

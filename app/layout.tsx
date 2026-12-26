@@ -9,15 +9,20 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://authlint.dev"),
-  title: { default: "AuthLint — The ESLint for identity.", template: "%s — AuthLint" },
-  description: "Catch identity mistakes before production. AuthLint validates JWT security policies locally and in CI.",
+  title: { default: "AuthLint | JWT, OAuth & OIDC security linting for CI", template: "%s — AuthLint" },
+  description: "AuthLint is an open-source, framework-agnostic identity security CLI for validating JWTs and linting OAuth, OIDC, authorization, and session policies in local development and CI.",
   applicationName: "AuthLint",
-  keywords: ["JWT", "authentication", "identity", "security", "CLI", "Go", "CI"],
-  openGraph: { type: "website", url: "https://authlint.dev", siteName: "AuthLint", title: "AuthLint — The ESLint for identity.", description: "Catch identity mistakes before production." },
-  twitter: { card: "summary_large_image", title: "AuthLint — The ESLint for identity.", description: "Catch identity mistakes before production." },
+  alternates: { canonical: "https://authlint.dev", types: { "application/rss+xml": "https://authlint.dev/blog/feed.xml" } },
+  keywords: ["JWT validation", "JWT security", "OAuth security", "OIDC", "identity security", "authentication security", "CI security", "Go CLI"],
+  openGraph: { type: "website", url: "https://authlint.dev", siteName: "AuthLint", title: "AuthLint | Identity security linting for CI", description: "Find JWT, OAuth, OIDC, authorization, and session security mistakes before production." },
+  twitter: { card: "summary_large_image", title: "AuthLint | Identity security linting for CI", description: "Find identity security mistakes before production." },
   robots: { index: true, follow: true }
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className={`${geist.variable} ${geistMono.variable} noise`}><Nav /><main>{children}</main><Footer /></body></html>;
+  const jsonLd = { "@context": "https://schema.org", "@graph": [
+    { "@type": "WebSite", "@id": "https://authlint.dev/#website", url: "https://authlint.dev", name: "AuthLint", description: "Open-source identity security linting for developers and CI." },
+    { "@type": "SoftwareApplication", "@id": "https://authlint.dev/#software", name: "AuthLint", applicationCategory: "DeveloperApplication", operatingSystem: "Linux, macOS, Windows", softwareVersion: "0.8.2", license: "https://opensource.org/licenses/MIT", url: "https://authlint.dev", downloadUrl: "https://github.com/authlint/authlint/releases", codeRepository: "https://github.com/authlint/authlint", description: "Framework-agnostic identity security CLI for JWT, OAuth, OIDC, authorization, and session policy checks." }
+  ] };
+  return <html lang="en"><body className={`${geist.variable} ${geistMono.variable} noise`}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} /><Nav /><main>{children}</main><Footer /></body></html>;
 }

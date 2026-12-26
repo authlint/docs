@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
+import { blogPosts } from "@/lib/blog";
 
 export const dynamic = "force-static";
 
-export default function sitemap(): MetadataRoute.Sitemap { const base = "https://authlint.dev"; return ["", "/docs", "/docs/getting-started", "/docs/configuration", "/roadmap"].map((path) => ({ url: `${base}${path}`, lastModified: new Date() })); }
+export default function sitemap(): MetadataRoute.Sitemap { const base = "https://authlint.dev"; const pages = ["", "/docs", "/docs/getting-started", "/docs/configuration", "/roadmap", "/blog"].map((path) => ({ url: `${base}${path}`, lastModified: new Date("2026-12-26") })); const posts = blogPosts.map((post) => ({ url: `${base}/blog/${post.slug}`, lastModified: new Date(post.updated) })); return [...pages, ...posts]; }
