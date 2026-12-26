@@ -3,7 +3,7 @@ import { CodeBlock } from "@/components/code-block";
 import { FeatureCard } from "@/components/feature-card";
 import { SectionHeading } from "@/components/section-heading";
 
-const checks = [["JWT002", "Signature validation"], ["JWT003", "Algorithm validation"], ["JWT004", "Required claims"], ["JWT005", "Expiration"], ["JWT006", "Issuer"], ["JWT007", "Audience"], ["JWT008", "Clock skew"]];
+const checks = [["JWT002", "Signature validation"], ["JWT005", "Reject alg=none"], ["JWT006", "Allowed algorithms"], ["JWT010", "Expiration"], ["JWT003", "Issuer claim"], ["JWT004", "Audience claim"], ["JWT011", "Clock skew"]];
 const roadmap = [{ version: "v0.8", label: "OIDC inspection", state: "released" }, { version: "v0.9", label: "Provider compatibility", state: "next" }, { version: "v0.9", label: "Policy bundles", state: "in progress" }, { version: "v1.0", label: "Stable core contracts", state: "milestone" }];
 
 export default function Home() {
