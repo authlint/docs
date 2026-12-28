@@ -58,7 +58,7 @@ export default function Home() {
 
     <section className="border-y border-line bg-panel">
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 sm:px-10 lg:grid-cols-[.7fr_1.3fr] lg:items-start lg:py-24">
-        <SectionHeading eyebrow="Install" title="Keep the feedback loop close to the code." copy="AuthLint runs locally, without an account or hosted service. Install the pinned CLI first, then bring the same policy into GitHub Actions when you are ready." />
+        <div><SectionHeading eyebrow="Install" title="Keep the feedback loop close to the code." copy="AuthLint runs locally, without an account or hosted service. Install the pinned CLI first, then bring the same policy into GitHub Actions when you are ready." /><a className="mt-6 inline-block text-sm font-semibold text-signal hover:underline" href="https://github.com/authlint/authlint/actions/workflows/authlint-demo.yml">Try the credential-free demo ↗</a></div>
         <div className="grid gap-8 sm:grid-cols-2"><div><div className="font-mono text-xs uppercase tracking-[.14em] text-muted">Install with Go</div><pre className="install-code"><code>go install github.com/authlint/authlint/cmd/authlint@v0.9.5{`\n`}authlint --version</code></pre></div><div><div className="font-mono text-xs uppercase tracking-[.14em] text-muted">GitHub Actions</div><pre className="install-code"><code>{`- uses: authlint/authlint@v0.9.5\n  with:\n    token-file: token.jwt\n    config: authlint.json`}</code></pre></div></div>
       </div>
     </section>
