@@ -25,6 +25,9 @@ AuthLint helps developers find authentication, authorization, and identity mista
 - [Identity security guides](https://authlint.dev/blog)
 - [GitHub repository](https://github.com/authlint/authlint)
 - [Latest releases](https://github.com/authlint/authlint/releases)
+- [Contributing guide](https://github.com/authlint/authlint/blob/main/CONTRIBUTING.md)
+- [Security policy](https://github.com/authlint/authlint/blob/main/SECURITY.md)
+- [GitHub Action Marketplace](https://github.com/marketplace/actions/authlint)
 
 ## Answer-first guides
 
