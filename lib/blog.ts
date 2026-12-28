@@ -315,6 +315,51 @@ export const blogPosts: readonly BlogPost[] = [
       { question: "Should I trust the JWKS URL in a JWT header?", answer: "No. Configure the trusted JWKS source outside the token. Token-controlled key URLs can turn an untrusted token into a key-injection path." },
       { question: "What should happen when a JWT kid is missing from the JWKS?", answer: "The verifier should fail safely and report that the signing key was not found. Refresh or review the trusted key set rather than accepting an arbitrary key." }
     ]
+  },
+  {
+    slug: "how-to-validate-jwt-in-go",
+    title: "How to validate a JWT in Go",
+    description: "A practical Go JWT validation checklist covering trusted keys, algorithm allowlists, issuer, audience, expiry, and CI regression checks.",
+    date: "2026-12-28",
+    updated: "2026-12-28",
+    readingTime: "7 min read",
+    category: "Go identity security",
+    keywords: ["validate JWT in Go", "Go JWT validation", "golang JWT security", "JWT JWKS Go", "JWT validation CI"],
+    answer: "To validate a JWT safely in Go, verify its signature with a trusted public key or JWKS, restrict the accepted algorithm, check issuer and audience against application configuration, require a bounded expiry, and test those rules with sanitized fixtures. Decoding the payload is not validation.",
+    sections: [
+      {
+        heading: "Start with the security boundary",
+        paragraphs: ["A JWT parser can decode a header and payload without proving that an issuer signed them. Validation begins by defining the trust boundary outside the token: the issuer you expect, the audience your service accepts, the algorithms you allow, and the public key source you trust."],
+        bullets: ["Treat the token as untrusted input until signature verification succeeds.", "Never let alg, jku, or x5u in the token choose an arbitrary verification method or key URL.", "Allow only the algorithms your issuer and application explicitly support.", "Keep issuer and audience expectations in reviewed application configuration."]
+      },
+      {
+        heading: "Validate the signature and claims separately",
+        paragraphs: ["A valid signature is necessary but not sufficient. After verifying the signature with the expected key, check exp for lifetime, iss for the trusted issuer, and aud for the intended API. Reject expired tokens and keep the clock-skew allowance small enough to be meaningful."],
+        code: { title: "validation policy", language: "json", value: `{
+  "issuer": "https://issuer.example.com/",
+  "audiences": ["orders-api"],
+  "jwks_file": "./jwks.json",
+  "allowed_algorithms": ["RS256"],
+  "required": {"exp": true, "iss": true, "aud": true},
+  "clock_skew_seconds": 30
+}` }
+      },
+      {
+        heading: "Test the failure paths in Go projects",
+        paragraphs: ["The most valuable tests are the ones that prevent a future refactor from weakening validation: an unsigned token must fail, an unknown key must fail, a wrong audience must fail, and an expired token must fail. Use fake issuers, public test keys, and non-production tokens in the repository."],
+        bullets: ["Keep a sanitized alg=none regression fixture.", "Test more than one key and kid to model rotation.", "Assert the exact failure category rather than only a generic invalid-token error.", "Run the same policy check locally and in pull-request CI."]
+      },
+      {
+        heading: "Use AuthLint as a repeatable guardrail",
+        paragraphs: ["AuthLint does not replace the verifier in your Go service. It gives the policy and representative token a deterministic, framework-agnostic check before deployment, so the assumptions around your Go implementation are visible in review and enforced in CI."],
+        code: { title: "credential-free smoke test", language: "sh", value: "go install github.com/authlint/authlint/cmd/authlint@v0.9.5\nauthlint --token-file ./fixtures/test.jwt --config ./authlint.json --json" }
+      }
+    ],
+    faqs: [
+      { question: "Is decoding a JWT in Go the same as validating it?", answer: "No. Decoding only reads untrusted token contents. Validation must verify a trusted signature, constrain the algorithm, and check issuer, audience, expiry, and other required claims." },
+      { question: "Which JWT claims should a Go API usually check?", answer: "The common high-value checks are exp for lifetime, iss for the trusted issuer, and aud for the intended API. The exact policy depends on the service boundary, but the expectations should be explicit and reviewed." },
+      { question: "Can AuthLint validate the JWT inside my Go application?", answer: "AuthLint is a CLI guardrail for representative tokens and explicit policy files; it does not replace the runtime verifier in your Go service. Use it to catch policy and configuration mistakes in local development and CI." }
+    ]
   }
 ];
 
