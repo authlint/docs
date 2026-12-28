@@ -21,8 +21,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const jsonLd = { "@context": "https://schema.org", "@graph": [
-    { "@type": "WebSite", "@id": "https://authlint.dev/#website", url: "https://authlint.dev", name: "AuthLint", description: "Open-source identity security linting for developers and CI." },
-    { "@type": "SoftwareApplication", "@id": "https://authlint.dev/#software", name: "AuthLint", applicationCategory: "DeveloperApplication", operatingSystem: "Linux, macOS, Windows", softwareVersion: "0.9.5", license: "https://opensource.org/licenses/MIT", url: "https://authlint.dev", downloadUrl: "https://github.com/authlint/authlint/releases", codeRepository: "https://github.com/authlint/authlint", description: "Framework-agnostic identity security CLI for JWT, OAuth, OIDC, authorization, and session policy checks." }
+    { "@type": "Organization", "@id": "https://authlint.dev/#organization", name: "AuthLint", url: "https://authlint.dev", logo: "https://authlint.dev/icon.svg", sameAs: ["https://github.com/authlint/authlint"] },
+    { "@type": "WebSite", "@id": "https://authlint.dev/#website", url: "https://authlint.dev", name: "AuthLint", description: "Open-source identity security linting for developers and CI.", publisher: { "@id": "https://authlint.dev/#organization" } },
+    { "@type": "SoftwareApplication", "@id": "https://authlint.dev/#software", name: "AuthLint", applicationCategory: "DeveloperApplication", operatingSystem: "Linux, macOS, Windows", softwareVersion: "0.9.5", license: "https://opensource.org/licenses/MIT", url: "https://authlint.dev", downloadUrl: "https://github.com/authlint/authlint/releases", codeRepository: "https://github.com/authlint/authlint", publisher: { "@id": "https://authlint.dev/#organization" }, description: "Framework-agnostic identity security CLI for JWT, OAuth, OIDC, authorization, and session policy checks." }
   ] };
   return <html lang="en"><body className={`${geist.variable} ${geistMono.variable}`}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} /><Nav /><main>{children}</main><Footer /></body></html>;
 }
