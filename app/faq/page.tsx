@@ -76,6 +76,7 @@ export default function FAQPage() {
         <div className="mt-6 flex flex-wrap gap-5 text-sm font-semibold">
           <Link className="text-signal hover:underline" href="/docs/getting-started">Read the quickstart ↗</Link>
           <Link className="text-signal hover:underline" href="/rules">Browse the rule catalog ↗</Link>
+          <Link className="text-signal hover:underline" href="/compatibility">Review provider compatibility ↗</Link>
         </div>
       </div>
     </div>
