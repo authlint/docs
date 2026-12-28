@@ -2,33 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: light; --background: #f6f0e8; --foreground: #263746; }
+:root { color-scheme: light; --background: #fbfaf7; --foreground: #233b52; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
-.code-scroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: #6d918d transparent; }
-.code-block { background:#203f4a; border:1px solid #43858a; box-shadow:8px 8px 0 #c6dfd7; }
+.code-scroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: #5aa8a1 transparent; }
+.code-block { background:#183f50; border:1px solid #4da49c; box-shadow:8px 8px 0 #b9dfd6; }
 .prose-authlint p { color: #6a747c; line-height: 1.8; }
 .prose-authlint h2 { margin-top: 2.5rem; margin-bottom: 1rem; color: #263746; font-size: 1.35rem; letter-spacing: -.02em; }
 .prose-authlint h3 { margin-top: 2rem; margin-bottom: .75rem; color: #263746; font-size: 1.05rem; }
 .prose-authlint ul { margin: 1rem 0; padding-left: 1.4rem; color: #6a747c; line-height: 1.8; }
 .prose-authlint li::marker { color: #d46d57; }
-.prose-authlint code { border: 1px solid #d8c9bb; border-radius: .2rem; padding: .12rem .35rem; color: #287d82; background: #eaf2ee; font-family: var(--font-geist-mono), monospace; font-size: .9em; }
-.evidence-report { background: #203f4a; color: #f7f5ef; padding: 1.35rem; border: 1px solid #43858a; border-top: 4px solid #e6a85b; box-shadow: 12px 12px 0 #c6dfd7; font-family: var(--font-geist-mono), monospace; font-size: .8rem; }
+.prose-authlint code { border: 1px solid #b8d7d8; border-radius: .2rem; padding: .12rem .35rem; color: #197e7a; background: #e6f3f0; font-family: var(--font-geist-mono), monospace; font-size: .9em; }
+.evidence-report { background: #183f50; color: #f7f5ef; padding: 1.35rem; border: 1px solid #4da49c; border-top: 4px solid #e6a85b; box-shadow: 12px 12px 0 #b9dfd6; font-family: var(--font-geist-mono), monospace; font-size: .8rem; }
 .evidence-meta { display:flex; justify-content:space-between; border-bottom:1px solid #4b8585; padding-bottom: .9rem; color:#b8dfdc; text-transform:uppercase; letter-spacing:.12em; font-size:.65rem; }
 .evidence-command { border-bottom:1px solid #4b8585; padding: 1rem 0; color:#f2fbf6; overflow-wrap:anywhere; }
 .evidence-row { display:grid; grid-template-columns: 3.6rem 1fr auto; gap:.65rem; align-items:center; border-bottom:1px solid #4b8585; padding:.9rem 0; }
 .evidence-row > :last-child { color:#b8dfdc; font-size:.7rem; }
-.evidence-footer { margin-top:1rem; background:#15323d; padding:.7rem .8rem; color:#b8dfdc; }
+.evidence-footer { margin-top:1rem; background:#123344; padding:.7rem .8rem; color:#b8dfdc; }
 .evidence-note { margin:1rem 0 0; color:#d2ebe4; font-size:.72rem; line-height:1.65; }
 .evidence-note code { color:#8fe0e7; }
 .text-signal,.text-pass { color:#71d1c7; } .text-fail { color:#ffb08b; }
-.workflow-grid { display:grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items:center; gap:1.25rem; border-top:1px solid #c9bbae; border-bottom:1px solid #c9bbae; background:#e5f0ec; }
+.workflow-grid { display:grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items:center; gap:1.25rem; border-top:1px solid #b8d5d5; border-bottom:1px solid #b8d5d5; background:#dff2ed; }
 .workflow-step { padding:1.5rem 0 1.65rem; min-width:0; }
 .workflow-step h2 { margin:.15rem 0 .45rem; font-size:1.3rem; letter-spacing:-.03em; text-transform:uppercase; }
 .workflow-step p { margin:0; color:#55716f; font-size:.9rem; }
-.workflow-step code { display:block; margin-top:1.1rem; background:#fbfaf5; padding:.55rem .7rem; color:#1b4146; font-family:var(--font-geist-mono),monospace; font-size:.75rem; line-height:1.6; overflow-wrap:anywhere; }
+.workflow-step code { display:block; margin-top:1.1rem; background:#f8f3e9; padding:.55rem .7rem; color:#1b4146; font-family:var(--font-geist-mono),monospace; font-size:.75rem; line-height:1.6; overflow-wrap:anywhere; }
 .workflow-number { color:#d46d57; font-size:1.45rem; font-weight:700; letter-spacing:-.04em; }
 .workflow-step:nth-child(3) .workflow-number { color:#287d82; } .workflow-step:nth-child(5) .workflow-number { color:#b65558; }
 .workflow-arrow { display:flex; align-items:center; justify-content:center; }

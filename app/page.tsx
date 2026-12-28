@@ -13,7 +13,7 @@ function Arrow() {
 
 function EvidenceReport() {
   return <div className="evidence-report" aria-label="Example AuthLint report">
-    <div className="evidence-meta"><span>authlint report</span><span>v0.9.4</span></div>
+    <div className="evidence-meta"><span>authlint report</span><span>v0.9.5</span></div>
     <div className="evidence-command"><span className="text-signal">$</span> authlint --token-file token.jwt --config authlint.json</div>
     <div className="evidence-row"><span className="text-pass">PASS</span><span>Signature verified</span><span>JWT002</span></div>
     <div className="evidence-row"><span className="text-pass">PASS</span><span>Issuer policy matched</span><span>iss</span></div>
@@ -59,13 +59,13 @@ export default function Home() {
     <section className="border-y border-line bg-panel">
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 sm:px-10 lg:grid-cols-[.7fr_1.3fr] lg:items-start lg:py-24">
         <SectionHeading eyebrow="Install" title="Keep the feedback loop close to the code." copy="AuthLint runs locally, without an account or hosted service. Install the pinned CLI first, then bring the same policy into GitHub Actions when you are ready." />
-        <div className="grid gap-8 sm:grid-cols-2"><div><div className="font-mono text-xs uppercase tracking-[.14em] text-muted">Install with Go</div><pre className="install-code"><code>go install github.com/authlint/authlint/cmd/authlint@v0.9.4{`\n`}authlint --version</code></pre></div><div><div className="font-mono text-xs uppercase tracking-[.14em] text-muted">GitHub Actions</div><pre className="install-code"><code>{`- uses: authlint/authlint@v0.9.4\n  with:\n    token-file: token.jwt\n    config: authlint.json`}</code></pre></div></div>
+        <div className="grid gap-8 sm:grid-cols-2"><div><div className="font-mono text-xs uppercase tracking-[.14em] text-muted">Install with Go</div><pre className="install-code"><code>go install github.com/authlint/authlint/cmd/authlint@v0.9.5{`\n`}authlint --version</code></pre></div><div><div className="font-mono text-xs uppercase tracking-[.14em] text-muted">GitHub Actions</div><pre className="install-code"><code>{`- uses: authlint/authlint@v0.9.5\n  with:\n    token-file: token.jwt\n    config: authlint.json`}</code></pre></div></div>
       </div>
     </section>
 
     <section className="bg-sand">
       <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-28">
-      <div className="grid gap-12 lg:grid-cols-[.7fr_1.3fr]"><SectionHeading eyebrow="Project" title="An open-source instrument for identity reviews." copy="AuthLint is framework agnostic, MIT licensed, and designed to make authentication and authorization assumptions reviewable in local development and CI." /><div className="border-t border-line"><div className="project-row"><span>Current release</span><strong>v0.9.4</strong></div><div className="project-row"><span>License</span><strong>MIT</strong></div><div className="project-row"><span>Runtime</span><strong>Go binary</strong></div><div className="project-row"><span>Automation</span><strong>GitHub Action + SARIF</strong></div><div className="project-row"><span>Next milestone</span><strong>v1.0 stable core contracts</strong></div></div></div>
+      <div className="grid gap-12 lg:grid-cols-[.7fr_1.3fr]"><SectionHeading eyebrow="Project" title="An open-source instrument for identity reviews." copy="AuthLint is framework agnostic, MIT licensed, and designed to make authentication and authorization assumptions reviewable in local development and CI." /><div className="border-t border-line"><div className="project-row"><span>Current release</span><strong>v0.9.5</strong></div><div className="project-row"><span>License</span><strong>MIT</strong></div><div className="project-row"><span>Runtime</span><strong>Go binary</strong></div><div className="project-row"><span>Automation</span><strong>GitHub Action + SARIF</strong></div><div className="project-row"><span>Next milestone</span><strong>v1.0 stable core contracts</strong></div></div></div>
       </div>
     </section>
 
