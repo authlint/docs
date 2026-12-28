@@ -17,6 +17,7 @@ AuthLint helps developers find authentication, authorization, and identity mista
 
 - [Getting started](https://authlint.dev/docs/getting-started)
 - [Configuration](https://authlint.dev/docs/configuration)
+- [Stability and versioning](https://authlint.dev/docs/stability)
 - [Rule catalog](https://authlint.dev/rules)
 - [FAQ](https://authlint.dev/faq)
 - [Provider compatibility](https://authlint.dev/compatibility)
