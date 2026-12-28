@@ -5,17 +5,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#17383d",
-        muted: "#687875",
-        paper: "#fbf8f1",
-        panel: "#e6f0ed",
-        mist: "#edf5f0",
-        sand: "#fff3d9",
-        line: "#d9d3c8",
-        lime: "#1d9aaa",
-        signal: "#1d9aaa",
-        warning: "#d29435",
-        danger: "#d96d5f"
+        ink: "#1b4146",
+        muted: "#55716f",
+        paper: "#fbfaf5",
+        panel: "#dceeea",
+        mist: "#e8f4f1",
+        sand: "#fff0d2",
+        line: "#c7d9d2",
+        lime: "#0e94a5",
+        signal: "#0e94a5",
+        warning: "#c87a27",
+        danger: "#c95f57"
       },
       fontFamily: {
         sans: ["var(--font-geist)", "ui-sans-serif", "system-ui", "sans-serif"],
