@@ -108,7 +108,7 @@ export default function RulesPage() {
         <h1 className="mt-5 text-4xl font-medium leading-tight tracking-[-.055em] text-ink sm:text-6xl">Identity checks with stable names.</h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">Every AuthLint finding has a stable rule ID and a clear result. Use this catalog to understand what the CLI checks, why a finding matters, and which policy surface emitted it.</p>
       </div>
-      <div className="mt-12 rounded-xl border border-line bg-panel p-5 text-sm leading-7 text-muted sm:p-6">
+      <div className="mt-12 border-l-4 border-signal bg-panel p-5 text-sm leading-7 text-muted sm:p-6">
         <p><span className="font-semibold text-ink">Diagnostic contract:</span> rule IDs are intended to remain stable once released. Advanced attacks such as algorithm confusion, JKU abuse, and key injection are not claimed to be covered by the current catalog.</p>
         <p className="mt-3">AuthLint warns when configured clock skew exceeds 300 seconds. Fix clock synchronization instead of compensating with a large validation window.</p>
       </div>
@@ -116,10 +116,10 @@ export default function RulesPage() {
         {groups.map((group) => <section key={group.id} id={group.id} className="scroll-mt-24">
           <div className="mb-5 flex flex-col gap-3 border-b border-line pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div><h2 className="text-2xl font-medium tracking-[-.03em] text-ink">{group.title}</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{group.intro}</p></div>
-            <code className="shrink-0 rounded-md border border-line bg-panel px-3 py-2 font-mono text-[11px] text-lime">{group.command}</code>
+            <code className="shrink-0 border border-signal/30 bg-white px-3 py-2 font-mono text-[11px] text-signal">{group.command}</code>
           </div>
-          <div className="overflow-hidden rounded-xl border border-line bg-panel">
-            <table className="w-full text-left text-sm"><thead className="border-b border-line bg-[#0a1220] text-xs uppercase tracking-[.12em] text-muted"><tr><th className="px-4 py-3 font-medium sm:px-5">Rule</th><th className="px-4 py-3 font-medium sm:px-5">Finding</th><th className="px-4 py-3 font-medium sm:px-5">Default result</th></tr></thead><tbody className="divide-y divide-line">{group.rules.map((rule) => <tr key={rule.id}><td className="whitespace-nowrap px-4 py-4 font-mono text-xs text-lime sm:px-5">{rule.id}</td><td className="px-4 py-4 text-ink sm:px-5">{rule.finding}</td><td className="px-4 py-4 text-muted sm:px-5">{rule.result}</td></tr>)}</tbody></table>
+          <div className="overflow-hidden border border-line bg-white">
+            <table className="w-full text-left text-sm"><thead className="border-b border-[#34616b] bg-ink text-xs uppercase tracking-[.12em] text-[#c4e0e1]"><tr><th className="px-4 py-3 font-medium sm:px-5">Rule</th><th className="px-4 py-3 font-medium sm:px-5">Finding</th><th className="px-4 py-3 font-medium sm:px-5">Default result</th></tr></thead><tbody className="divide-y divide-line">{group.rules.map((rule) => <tr key={rule.id}><td className="whitespace-nowrap px-4 py-4 font-mono text-xs font-semibold text-signal sm:px-5">{rule.id}</td><td className="px-4 py-4 text-ink sm:px-5">{rule.finding}</td><td className="px-4 py-4 text-muted sm:px-5">{rule.result}</td></tr>)}</tbody></table>
           </div>
         </section>)}
       </div>

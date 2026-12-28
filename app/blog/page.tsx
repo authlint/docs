@@ -27,7 +27,7 @@ export default function BlogPage() {
         <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">Short, practical explanations of the identity mistakes that surface in code review, CI, and production incidents.</p>
       </div>
       <div className="mt-16 grid gap-4 lg:grid-cols-3">
-        {blogPosts.map((post, index) => <Link key={post.slug} href={`/blog/${post.slug}`} className="group rounded-2xl border border-line bg-panel p-7 transition hover:border-muted">
+        {blogPosts.map((post, index) => <Link key={post.slug} href={`/blog/${post.slug}`} className="group border-t-4 border-signal bg-white p-7 transition hover:bg-panel">
           <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[.12em] text-muted"><span className="text-lime">{post.category}</span><span>{post.readingTime}</span></div>
           <h2 className="mt-12 text-2xl font-medium leading-tight tracking-[-.03em] text-ink group-hover:text-lime">{post.title}</h2>
           <p className="mt-4 text-sm leading-7 text-muted">{post.description}</p>
