@@ -5,24 +5,24 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#233b52",
-        muted: "#5d6f7d",
-        paper: "#fbfaf7",
-        panel: "#dcebf2",
-        mist: "#dff2ed",
-        sand: "#f8e1c5",
-        line: "#c8d9de",
-        lime: "#197e7a",
-        signal: "#d45b4d",
-        warning: "#c7772f",
-        danger: "#b24d5d"
+        ink: "#102f46",
+        muted: "#536b7b",
+        paper: "#fffaf3",
+        panel: "#d6ebf5",
+        mist: "#d8f2e9",
+        sand: "#ffe7d2",
+        line: "#b9d2da",
+        lime: "#087f78",
+        signal: "#df5b4d",
+        warning: "#d4862d",
+        danger: "#c34f63"
       },
       fontFamily: {
         sans: ["var(--font-geist)", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["var(--font-geist-mono)", "ui-monospace", "SFMono-Regular", "monospace"]
       },
       boxShadow: {
-        glow: "0 0 70px rgba(201, 243, 106, 0.09)"
+        glow: "0 0 70px rgba(8, 127, 120, 0.12)"
       }
     }
   },
