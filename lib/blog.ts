@@ -23,6 +23,52 @@ export type BlogPost = {
 
 export const blogPosts: readonly BlogPost[] = [
   {
+    slug: "validate-jwt-signature",
+    title: "How to validate a JWT signature safely",
+    description: "A practical guide to trusted JWKS keys, algorithm allowlists, key rotation, and the claim checks a signature cannot replace.",
+    date: "2026-12-27",
+    updated: "2026-12-27",
+    readingTime: "6 min read",
+    category: "JWT security",
+    keywords: ["validate JWT signature", "JWT signature verification", "JWT JWKS", "JWT algorithm allowlist", "JWT key rotation"],
+    answer: "Safely validating a JWT signature means checking the signature with a trusted public key, constraining the accepted algorithm, selecting the expected key during rotation, and separately validating issuer, audience, and expiry. A valid signature alone does not make a token safe to accept.",
+    sections: [
+      {
+        heading: "What a JWT signature proves",
+        paragraphs: ["A valid signature shows that a trusted signing key produced the token and that the signed bytes have not changed. It does not prove that the token was issued for your API, is still within its lifetime, or uses the algorithm your service intended to accept. Those checks belong to the validation policy."],
+        bullets: ["Verify against a trusted JWKS or local public-key set.", "Allow only explicitly approved algorithms.", "Match the issuer and audience to configuration owned by the service.", "Require exp and reject tokens outside the allowed clock-skew window."]
+      },
+      {
+        heading: "Use trusted keys and an algorithm allowlist",
+        paragraphs: ["The key source and algorithm are part of the trust boundary. Do not let the token choose a verification method that the policy did not allow, and do not treat a key URL from an untrusted token claim as a trusted key source. A JWKS can contain several keys while an issuer rotates signing material; select the key by kid only within the configured, trusted set."],
+        code: { title: "authlint.json", language: "json", value: `{
+  "issuer": "https://issuer.example.com/",
+  "audiences": ["orders-api"],
+  "jwks_file": "./jwks.json",
+  "allowed_algorithms": ["RS256", "ES256"],
+  "required": {"exp": true, "iss": true, "aud": true},
+  "clock_skew_seconds": 30
+}` }
+      },
+      {
+        heading: "Key rotation should be a normal case",
+        paragraphs: ["Providers commonly publish an active signing key and one or more keys retained for recently issued tokens. A validator should select a matching kid from the trusted JWKS, reject an unknown key, and avoid caching keys forever. Test rotation-shaped fixtures so a provider key change does not become a production surprise."],
+        bullets: ["Keep the JWKS source explicit and reviewable.", "Test multiple keys with distinct kid values.", "Treat an unknown kid as a validation failure, not as permission to fetch an arbitrary key.", "Refresh remote metadata deliberately and document the network boundary."]
+      },
+      {
+        heading: "Run the checks before deployment",
+        paragraphs: ["Use sanitized, non-production tokens in CI. The policy can be committed for review, while tokens and private keys remain protected. AuthLint reports the failed rule, the security impact, and a concrete fix, then returns a stable failure code for the pipeline."],
+        code: { title: "CI", language: "sh", value: `authlint --token-file ./fixtures/test.jwt \\
+  --config ./authlint.json --json` }
+      }
+    ],
+    faqs: [
+      { question: "Does a valid JWT signature mean the token is safe to accept?", answer: "No. A valid signature establishes that a trusted key signed the token. The validator must still check the allowed algorithm, issuer, audience, expiry, and any application-specific required claims." },
+      { question: "Should the JWT choose the JWKS URL used for verification?", answer: "No. Configure the trusted JWKS source outside the token. Token-controlled key URLs can create key injection and trust-boundary problems." },
+      { question: "How should a validator handle JWT key rotation?", answer: "Use the configured trusted JWKS, select a matching kid from its keys, test multi-key rotation fixtures, and fail safely when the key is unknown or unavailable." }
+    ]
+  },
+  {
     slug: "jwt-validation-in-ci",
     title: "JWT validation in CI: what to check before production",
     description: "A practical checklist for validating JWT signatures, algorithms, issuers, audiences, expiry, and clock skew in continuous integration.",
