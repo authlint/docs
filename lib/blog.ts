@@ -360,6 +360,55 @@ export const blogPosts: readonly BlogPost[] = [
       { question: "Which JWT claims should a Go API usually check?", answer: "The common high-value checks are exp for lifetime, iss for the trusted issuer, and aud for the intended API. The exact policy depends on the service boundary, but the expectations should be explicit and reviewed." },
       { question: "Can AuthLint validate the JWT inside my Go application?", answer: "AuthLint is a CLI guardrail for representative tokens and explicit policy files; it does not replace the runtime verifier in your Go service. Use it to catch policy and configuration mistakes in local development and CI." }
     ]
+  },
+  {
+    slug: "jwt-security-checklist",
+    title: "JWT security checklist: 10 things to verify before production",
+    description: "A practical checklist for JWT signatures, algorithms, JWKS trust, claims, expiry, key rotation, and CI regression coverage.",
+    date: "2026-12-28",
+    updated: "2026-12-28",
+    readingTime: "8 min read",
+    category: "JWT security checklist",
+    keywords: ["JWT security checklist", "JWT best practices", "JWT validation checklist", "secure JWT"],
+    answer: "Before production, verify a JWT with a trusted key, allow only approved algorithms, reject alg=none, require the claims your service depends on, check issuer and audience, enforce expiry, bound clock skew, handle key rotation, reject token-controlled key URLs, and exercise the failure paths in CI.",
+    sections: [
+      {
+        heading: "The 10-point checklist",
+        paragraphs: ["JWT security is a chain of decisions rather than a single parser call. Use this checklist during design review and keep the corresponding policy and sanitized fixtures in version control."],
+        bullets: [
+          "Verify the signature with a configured, trusted public key or JWKS.",
+          "Allow only the signing algorithms your issuer and service explicitly support.",
+          "Reject alg=none and do not let the token select a weaker verifier.",
+          "Do not follow jku or x5u URLs from an untrusted token as a key source.",
+          "Require exp and reject tokens outside their bounded lifetime.",
+          "Match iss against the expected issuer configured by the service.",
+          "Match aud against the intended API or an explicit approved set.",
+          "Keep clock skew small, documented, and bounded.",
+          "Test multiple kid values and fail safely when a signing key is unknown.",
+          "Run sanitized success and failure fixtures in local development and CI."
+        ]
+      },
+      {
+        heading: "Start with the trust boundary",
+        paragraphs: ["Treat every JWT header and claim as untrusted input until signature verification succeeds. The application—not the token—should define the expected issuer, audience, algorithm allowlist, and key source. A valid signature proves that a trusted key signed the bytes; it does not prove that the token is intended for this service."],
+        bullets: ["Keep issuer and audience expectations in reviewed configuration.", "Use a local JWKS for deterministic tests or an explicit HTTPS source for controlled rotation.", "Never let a token choose an arbitrary verification key or algorithm."]
+      },
+      {
+        heading: "Claims and lifetime are separate checks",
+        paragraphs: ["Signature verification, issuer validation, audience validation, and lifetime validation answer different questions. Keep them visible as separate policy checks so a future configuration change cannot silently weaken the service boundary."],
+        bullets: ["exp proves the token is within its permitted lifetime.", "iss proves the configured trusted issuer produced it.", "aud proves the token was intended for this API.", "A small clock-skew allowance handles honest clock differences without creating an open-ended grace period."]
+      },
+      {
+        heading: "Test key rotation and failure paths",
+        paragraphs: ["Issuers commonly publish more than one public key while rotating signing material. Select a key by kid only within the configured JWKS, test old and new keys during the overlap period, and treat an unknown kid as a validation failure. Never solve rotation by trusting a key URL supplied by the token."],
+        bullets: ["Keep sanitized alg=none, wrong-audience, expired, and unknown-key fixtures.", "Assert exact failure categories instead of only a generic invalid-token error.", "Run the same policy command locally and on pull requests.", "Never commit production tokens, private keys, client secrets, or tenant identifiers."]
+      }
+    ],
+    faqs: [
+      { question: "What is the most important JWT security check?", answer: "Use a trusted verification key and an explicit algorithm allowlist, then validate issuer, audience, expiry, and required claims. No single check replaces the others." },
+      { question: "Is a signed JWT automatically safe?", answer: "No. A valid signature shows that a trusted key signed the token, but the token can still be for the wrong issuer, audience, algorithm, or time window." },
+      { question: "Should I test JWT security in CI?", answer: "Yes. Run sanitized representative tokens and policy files in pull requests and before releases so changes to issuers, audiences, algorithms, or lifetimes remain reviewable." }
+    ]
   }
 ];
 
