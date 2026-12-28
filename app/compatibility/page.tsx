@@ -4,6 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Provider compatibility",
   description: "See the JWT and JWKS shapes AuthLint tests, including RSA rotation, EC P-256 keys, kid selection, issuer, audience, and algorithm validation.",
+  alternates: { canonical: "https://authlint.dev/compatibility" },
   keywords: ["JWT provider compatibility", "JWKS key rotation", "RSA RS256 JWT", "EC ES256 JWT", "AuthLint provider compatibility"]
 };
 

@@ -4,6 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "AuthLint FAQ",
   description: "Answers about AuthLint, the local-first identity security CLI for JWT, OAuth, OIDC, authorization, and session policy checks.",
+  alternates: { canonical: "https://authlint.dev/faq" },
   keywords: ["AuthLint FAQ", "JWT validation CLI", "identity security CLI", "JWT security CI", "OAuth policy linting"]
 };
 

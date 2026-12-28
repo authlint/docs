@@ -18,6 +18,8 @@ AuthLint helps developers find authentication, authorization, and identity mista
 - [Getting started](https://authlint.dev/docs/getting-started)
 - [Configuration](https://authlint.dev/docs/configuration)
 - [Rule catalog](https://authlint.dev/rules)
+- [FAQ](https://authlint.dev/faq)
+- [Provider compatibility](https://authlint.dev/compatibility)
 - [Identity security guides](https://authlint.dev/blog)
 - [GitHub repository](https://github.com/authlint/authlint)
 - [Latest releases](https://github.com/authlint/authlint/releases)
@@ -31,3 +33,5 @@ AuthLint helps developers find authentication, authorization, and identity mista
 ## Trust and scope
 
 AuthLint is a CLI, not a hosted token-verification service. Never publish production JWTs, private keys, or client secrets. Framework integrations and future identity ecosystems should be evaluated against the repository's documented security model and compatibility contract.
+
+Provider compatibility is described by sanitized, provider-shaped JWT and JWKS fixtures. It is not vendor certification; live-provider results should be reduced to deterministic regression tests before being treated as a project contract.
