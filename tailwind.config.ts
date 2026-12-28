@@ -5,15 +5,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#102f46",
-        muted: "#536b7b",
-        paper: "#fffaf3",
-        panel: "#d6ebf5",
-        mist: "#d8f2e9",
-        sand: "#ffe7d2",
-        line: "#b9d2da",
+        ink: "#173a56",
+        muted: "#4e6b7a",
+        paper: "#fffaf2",
+        panel: "#c9e8f1",
+        mist: "#bfe8df",
+        sand: "#ffdfb5",
+        line: "#a4c4ca",
         lime: "#087f78",
-        signal: "#df5b4d",
+        signal: "#d55b51",
         warning: "#d4862d",
         danger: "#c34f63"
       },

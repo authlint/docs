@@ -31,7 +31,7 @@ export default function Home() {
           <h1 className="max-w-2xl text-5xl font-semibold leading-[.98] tracking-[-.065em] text-ink sm:text-7xl">Identity security linting for <span className="text-signal">local development and CI.</span></h1>
           <p className="mt-7 max-w-xl text-lg leading-8 text-muted sm:text-xl">Find JWT and identity policy mistakes before they reach production.</p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link className="bg-signal px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#b95747]" href="/docs/getting-started">Get started</Link>
+            <Link className="bg-lime px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#066b66]" href="/docs/getting-started">Get started</Link>
             <Link className="border border-ink px-6 py-3.5 text-sm font-semibold text-ink transition hover:bg-panel" href="/rules">View the rules</Link>
           </div>
         </div>
