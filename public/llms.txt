@@ -33,6 +33,7 @@ AuthLint helps developers find authentication, authorization, and identity mista
 
 - [What is alg=none in a JWT?](https://authlint.dev/blog/jwt-alg-none)
 - [How to validate a JWT signature safely](https://authlint.dev/blog/validate-jwt-signature)
+- [What is a JWKS and how should you trust it?](https://authlint.dev/blog/what-is-jwks)
 - [JWT validation in CI](https://authlint.dev/blog/jwt-validation-in-ci)
 - [What does an invalid JWT audience mean?](https://authlint.dev/blog/invalid-jwt-audience)
 - [OAuth redirect URI security](https://authlint.dev/blog/oauth-redirect-uri-security)

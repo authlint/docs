@@ -261,6 +261,60 @@ export const blogPosts: readonly BlogPost[] = [
       { question: "Is PKCE required for confidential clients?", answer: "PKCE is essential for public clients and is increasingly recommended for confidential clients as defense in depth. AuthLint requires it for public-client policies in its current rules." },
       { question: "Are OAuth implicit and password grants safe for new applications?", answer: "They should generally not be used for new applications. Prefer authorization code flow with PKCE and a properly authenticated token exchange." }
     ]
+  },
+  {
+    slug: "what-is-jwks",
+    title: "What is a JWKS and how should you trust it?",
+    description: "Understand JSON Web Key Sets, kid-based key rotation, local versus remote JWKS files, and the trust boundaries every JWT verifier should enforce.",
+    date: "2026-12-28",
+    updated: "2026-12-28",
+    readingTime: "6 min read",
+    category: "JWT security",
+    keywords: ["what is JWKS", "JWKS JWT", "JSON Web Key Set", "JWT key rotation", "trusted JWKS"],
+    answer: "A JWKS is a JSON Web Key Set: a document containing the public keys an issuer publishes for verifying signed JWTs. A verifier should use a configured, trusted JWKS source, select the expected key by kid, allow only approved algorithms, and fail safely when the key is missing or the source is unavailable.",
+    sections: [
+      {
+        heading: "What a JWKS contains",
+        paragraphs: ["A JWKS is a JSON document with a keys array. Each JSON Web Key describes public key material and commonly includes a key ID such as kid, a key type such as RSA or EC, an algorithm, and a signing use. The document is public verification material; it must never contain private signing keys."],
+        code: { title: "jwks.json", language: "json", value: `{
+  "keys": [{
+    "kty": "RSA",
+    "kid": "rotation-2026-01",
+    "use": "sig",
+    "alg": "RS256",
+    "n": "...",
+    "e": "AQAB"
+  }]
+}` }
+      },
+      {
+        heading: "Why kid matters during rotation",
+        paragraphs: ["Issuers rotate signing keys without invalidating every token at once. A token's kid lets the verifier select the matching public key from the issuer's trusted set. An unknown kid should be a validation failure, not a reason to trust a key supplied by the token or to accept the signature without verification."],
+        bullets: ["Keep more than one active or recently retired key when the issuer requires overlap.", "Select only from the configured JWKS.", "Treat an unknown kid as a failed trust check.", "Test rotation-shaped fixtures before relying on a provider integration."]
+      },
+      {
+        heading: "Local versus remote JWKS",
+        paragraphs: ["A local JWKS file makes validation deterministic and offline, which is often the best choice for hermetic CI and regression tests. A remote jwks_url can follow key rotation automatically, but it introduces network availability, TLS, caching, and change-management concerns. Make that choice explicit in the policy."],
+        code: { title: "authlint.json", language: "json", value: `{
+  "issuer": "https://issuer.example.com/",
+  "audiences": ["orders-api"],
+  "jwks_file": "./jwks.json",
+  "allowed_algorithms": ["RS256"],
+  "required": {"exp": true, "iss": true, "aud": true}
+}` }
+      },
+      {
+        heading: "The trust rules that matter",
+        paragraphs: ["A JWKS is only useful inside a complete validation policy. Configure the expected issuer and audience outside the token, restrict algorithms explicitly, and never follow token-controlled jku or x5u URLs as an alternative key source. A key that verifies a signature is not automatically a key your service should trust."],
+        code: { title: "CI", language: "sh", value: `authlint --token-file ./fixtures/test.jwt \\
+  --config ./authlint.json --json` }
+      }
+    ],
+    faqs: [
+      { question: "Is a JWKS private or secret?", answer: "A JWKS normally contains public verification keys and is safe to publish. It must not contain private signing keys, client secrets, or tokens." },
+      { question: "Should I trust the JWKS URL in a JWT header?", answer: "No. Configure the trusted JWKS source outside the token. Token-controlled key URLs can turn an untrusted token into a key-injection path." },
+      { question: "What should happen when a JWT kid is missing from the JWKS?", answer: "The verifier should fail safely and report that the signing key was not found. Refresh or review the trusted key set rather than accepting an arbitrary key." }
+    ]
   }
 ];
 
