@@ -116,9 +116,9 @@ export default function RulesPage() {
         {groups.map((group) => <section key={group.id} id={group.id} className="scroll-mt-24">
           <div className="mb-5 flex flex-col gap-3 border-b border-line pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div><h2 className="text-2xl font-medium tracking-[-.03em] text-ink">{group.title}</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{group.intro}</p></div>
-            <code className="shrink-0 border border-signal/30 bg-white px-3 py-2 font-mono text-[11px] text-signal">{group.command}</code>
+            <code className="shrink-0 border border-signal/30 bg-paper px-3 py-2 font-mono text-[11px] text-signal">{group.command}</code>
           </div>
-          <div className="overflow-hidden border border-line bg-white">
+          <div className="overflow-hidden border border-line bg-paper">
             <table className="w-full text-left text-sm"><thead className="border-b border-[#34616b] bg-ink text-xs uppercase tracking-[.12em] text-[#c4e0e1]"><tr><th className="px-4 py-3 font-medium sm:px-5">Rule</th><th className="px-4 py-3 font-medium sm:px-5">Finding</th><th className="px-4 py-3 font-medium sm:px-5">Default result</th></tr></thead><tbody className="divide-y divide-line">{group.rules.map((rule) => <tr key={rule.id}><td className="whitespace-nowrap px-4 py-4 font-mono text-xs font-semibold text-signal sm:px-5">{rule.id}</td><td className="px-4 py-4 text-ink sm:px-5">{rule.finding}</td><td className="px-4 py-4 text-muted sm:px-5">{rule.result}</td></tr>)}</tbody></table>
           </div>
         </section>)}

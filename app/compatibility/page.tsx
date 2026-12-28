@@ -40,7 +40,7 @@ export default function CompatibilityPage() {
         <div className="grid grid-cols-1 gap-2 border-b border-line bg-ink px-5 py-4 font-mono text-xs uppercase tracking-[.12em] text-[#c4e0e1] sm:grid-cols-[1.1fr_.8fr_2fr] sm:gap-0 sm:px-7">
           <span>Surface</span><span>Shape</span><span>Evidence covered</span>
         </div>
-        {coverage.map(([surface, shape, evidence]) => <div key={surface} className="grid grid-cols-1 gap-2 border-b border-line bg-white px-5 py-5 text-sm sm:grid-cols-[1.1fr_.8fr_2fr] sm:gap-0 sm:px-7">
+        {coverage.map(([surface, shape, evidence]) => <div key={surface} className="grid grid-cols-1 gap-2 border-b border-line bg-paper px-5 py-5 text-sm sm:grid-cols-[1.1fr_.8fr_2fr] sm:gap-0 sm:px-7">
           <strong className="font-medium text-ink">{surface}</strong><code className="text-signal">{shape}</code><span className="text-muted">{evidence}</span>
         </div>)}
       </section>
@@ -52,7 +52,7 @@ export default function CompatibilityPage() {
           <p className="mt-5 text-base leading-8 text-muted">The compatibility suite uses sanitized, provider-shaped fixtures on every change. It covers RSA rotation metadata, EC P-256 keys, `kid` selection, malformed tokens, expiry, claims, issuer, audience, and algorithm failures.</p>
           <Link className="mt-6 inline-block text-sm font-semibold text-signal hover:underline" href="https://github.com/authlint/authlint/tree/main/internal/jwtcheck/testdata/providers">Read the fixtures ↗</Link>
         </div>
-        <div className="border-l-4 border-warning bg-[#fff8e8] p-7">
+        <div className="border-l-4 border-warning bg-sand p-7">
           <h2 className="text-xl font-medium text-ink">What this page does not claim</h2>
           <p className="mt-3 text-sm leading-7 text-muted">A provider-shaped fixture is not vendor certification. Live tenants change, tokens expire, and endpoint behavior varies by configuration. Use a disposable development tenant for optional smoke tests, then reduce any useful result to a sanitized deterministic regression test.</p>
         </div>
