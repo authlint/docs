@@ -51,7 +51,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(faqJsonLd)} />
     <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-28">
       <article className="mx-auto max-w-3xl">
-        <div className="font-mono text-xs uppercase tracking-[.15em] text-lime">{post.category}</div>
+        <div className="font-mono text-xs uppercase tracking-[.15em] text-signal">{post.category}</div>
         <h1 className="mt-5 text-4xl font-medium leading-tight tracking-[-.055em] text-ink sm:text-6xl">{post.title}</h1>
         <p className="mt-6 text-xl leading-8 text-muted">{post.answer}</p>
         <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-y border-line py-4 font-mono text-xs text-muted"><time dateTime={post.date}>Published {post.date}</time><time dateTime={post.updated}>Updated {post.updated}</time><span>{post.readingTime}</span></div>

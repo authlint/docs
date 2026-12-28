@@ -104,7 +104,7 @@ export default function RulesPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-28">
       <div className="max-w-3xl">
-        <div className="font-mono text-xs uppercase tracking-[.15em] text-lime">AuthLint / Rule catalog</div>
+        <div className="font-mono text-xs uppercase tracking-[.15em] text-signal">AuthLint / Rule catalog</div>
         <h1 className="mt-5 text-4xl font-medium leading-tight tracking-[-.055em] text-ink sm:text-6xl">Identity checks with stable names.</h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">Every AuthLint finding has a stable rule ID and a clear result. Use this catalog to understand what the CLI checks, why a finding matters, and which policy surface emitted it.</p>
       </div>
@@ -123,7 +123,7 @@ export default function RulesPage() {
           </div>
         </section>)}
       </div>
-      <div className="mt-16 border-t border-line pt-6 text-sm leading-7 text-muted"><p>OIDC inspection validates provider metadata and returns exit code 3 for runtime or trust-boundary errors; it does not currently emit finding IDs.</p><p className="mt-3">For remediation details and configuration examples, read the <a className="text-lime hover:underline" href="https://github.com/authlint/authlint/blob/main/docs/rules.md">source rule contract ↗</a> and <a className="text-lime hover:underline" href="/docs/configuration">configuration guide ↗</a>.</p></div>
+      <div className="mt-16 border-t border-line pt-6 text-sm leading-7 text-muted"><p>OIDC inspection validates provider metadata and returns exit code 3 for runtime or trust-boundary errors; it does not currently emit finding IDs.</p><p className="mt-3">For remediation details and configuration examples, read the <a className="text-signal hover:underline" href="https://github.com/authlint/authlint/blob/main/docs/rules.md">source rule contract ↗</a> and <a className="text-signal hover:underline" href="/docs/configuration">configuration guide ↗</a>.</p></div>
     </div>
   </>;
 }
