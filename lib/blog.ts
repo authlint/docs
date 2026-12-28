@@ -23,6 +23,55 @@ export type BlogPost = {
 
 export const blogPosts: readonly BlogPost[] = [
   {
+    slug: "jwt-alg-none",
+    title: "What is alg=none in a JWT?",
+    description: "Understand why an unsigned JWT is dangerous, how alg=none acceptance happens, and how to reject it safely in local development and CI.",
+    date: "2026-12-27",
+    updated: "2026-12-27",
+    readingTime: "5 min read",
+    category: "JWT troubleshooting",
+    keywords: ["JWT alg none", "alg=none JWT", "unsigned JWT", "JWT algorithm confusion", "reject alg none"],
+    answer: "alg=none tells a JWT verifier that the token has no cryptographic signature. A secure validator must reject it unless an extremely narrow, explicitly controlled test case requires otherwise; production identity policies should require an approved signing algorithm and trusted verification key.",
+    sections: [
+      {
+        heading: "What alg=none means",
+        paragraphs: ["The JWT header contains an alg value that names the signing algorithm. When that value is none, the token carries no signature that proves who issued it or whether its contents were changed. It is an unsigned token, not a weaker form of signature verification."],
+        code: { title: "JWT header", language: "json", value: `{
+  "alg": "none",
+  "typ": "JWT"
+}` }
+      },
+      {
+        heading: "Why accepting it is dangerous",
+        paragraphs: ["If a verifier accepts alg=none in a normal authentication path, an attacker may be able to alter claims such as sub, iss, aud, or role without possessing the issuer's signing key. Checking the token shape or decoding its payload is not proof of authenticity."],
+        bullets: ["Never let the token choose an algorithm outside the verifier's explicit allowlist.", "Reject unsigned tokens in production authentication and authorization paths.", "Keep issuer, audience, expiry, and required-claim checks separate from signature verification.", "Use sanitized fixtures to test the rejection path in CI."]
+      },
+      {
+        heading: "Detect it before deployment",
+        paragraphs: ["AuthLint reports alg=none as a concrete finding and returns a failure exit code, so the same check can run locally and in a pull-request workflow."],
+        code: { title: "credential-free check", language: "sh", value: `authlint --token-file ./examples/invalid-none.jwt \\
+  --config ./examples/demo-policy.json` }
+      },
+      {
+        heading: "The safe fix",
+        paragraphs: ["Configure the verifier with the algorithms your issuer actually uses and the trusted JWKS or public-key source it publishes. For example, a policy can allow RS256 and ES256 while requiring exp, iss, and aud. Do not fix an alg=none finding by merely ignoring the diagnostic; fix the algorithm and key trust boundary."],
+        code: { title: "authlint.json", language: "json", value: `{
+  "issuer": "https://issuer.example.com/",
+  "audiences": ["orders-api"],
+  "jwks_file": "./jwks.json",
+  "allowed_algorithms": ["RS256", "ES256"],
+  "required": {"exp": true, "iss": true, "aud": true},
+  "clock_skew_seconds": 30
+}` }
+      }
+    ],
+    faqs: [
+      { question: "Is alg=none always an attack?", answer: "It is an unsigned-token mode. In a normal production authentication path, accepting it removes the cryptographic proof that the issuer signed the claims and should be treated as unsafe. A deliberately isolated test fixture can use it to verify that a validator rejects it." },
+      { question: "Does checking iss and aud make alg=none safe?", answer: "No. Issuer and audience checks describe where a token should be used, but an unsigned token allows those claims to be changed. Signature and algorithm validation are still required." },
+      { question: "How should I prevent alg=none acceptance?", answer: "Use a verifier with an explicit algorithm allowlist, require a trusted public key or JWKS source, and add a sanitized alg=none regression fixture to local and CI checks." }
+    ]
+  },
+  {
     slug: "validate-jwt-signature",
     title: "How to validate a JWT signature safely",
     description: "A practical guide to trusted JWKS keys, algorithm allowlists, key rotation, and the claim checks a signature cannot replace.",

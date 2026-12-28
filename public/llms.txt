@@ -27,6 +27,7 @@ AuthLint helps developers find authentication, authorization, and identity mista
 
 ## Answer-first guides
 
+- [What is alg=none in a JWT?](https://authlint.dev/blog/jwt-alg-none)
 - [How to validate a JWT signature safely](https://authlint.dev/blog/validate-jwt-signature)
 - [JWT validation in CI](https://authlint.dev/blog/jwt-validation-in-ci)
 - [What does an invalid JWT audience mean?](https://authlint.dev/blog/invalid-jwt-audience)
