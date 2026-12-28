@@ -5,13 +5,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#f3f7ff",
-        muted: "#93a2bd",
-        panel: "#111a2e",
-        line: "#243450",
-        lime: "#8ad7ff",
-        warning: "#ffbd78",
-        danger: "#ff8585"
+        ink: "#12313b",
+        muted: "#5f7478",
+        panel: "#eaf6f6",
+        line: "#c7dfe1",
+        lime: "#08a6bb",
+        signal: "#08a6bb",
+        warning: "#b77a14",
+        danger: "#c4574b"
       },
       fontFamily: {
         sans: ["var(--font-geist)", "ui-sans-serif", "system-ui", "sans-serif"],

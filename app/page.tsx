@@ -1,29 +1,74 @@
 import Link from "next/link";
-import { CodeBlock } from "@/components/code-block";
-import { FeatureCard } from "@/components/feature-card";
 import { SectionHeading } from "@/components/section-heading";
 
-const checks = [["JWT002", "Signature validation"], ["JWT005", "Reject alg=none"], ["JWT006", "Allowed algorithms"], ["JWT010", "Expiration"], ["JWT003", "Issuer claim"], ["JWT004", "Audience claim"], ["JWT011", "Clock skew"]];
-const roadmap = [{ version: "v0.8", label: "OIDC inspection", state: "released" }, { version: "v0.9", label: "Provider compatibility", state: "released" }, { version: "v0.9", label: "Policy bundles", state: "released" }, { version: "v1.0", label: "Stable core contracts", state: "milestone" }];
+const rules = [
+  ["JWT005", "JWT uses alg=none (no signature).", "High", "Require a signed algorithm."],
+  ["JWT010", "JWT is missing the exp claim.", "Medium", "Add an exp claim with a bounded lifetime."],
+  ["JWT008", "JWT issuer does not match the expected value.", "High", "Set the expected trusted issuer."],
+] as const;
+
+function Arrow() {
+  return <svg aria-hidden="true" className="h-5 w-5 text-ink" viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="square" strokeLinejoin="miter" /></svg>;
+}
+
+function EvidenceReport() {
+  return <div className="evidence-report" aria-label="Example AuthLint report">
+    <div className="evidence-meta"><span>authlint report</span><span>v0.9.4</span></div>
+    <div className="evidence-command"><span className="text-signal">$</span> authlint --token-file token.jwt --config authlint.json</div>
+    <div className="evidence-row"><span className="text-pass">PASS</span><span>Signature verified</span><span>JWT002</span></div>
+    <div className="evidence-row"><span className="text-pass">PASS</span><span>Issuer policy matched</span><span>iss</span></div>
+    <div className="evidence-row"><span className="text-fail">FAIL</span><span>Missing exp claim</span><span>JWT010</span></div>
+    <div className="evidence-footer">exit status: <span className="text-fail">2</span></div>
+    <p className="evidence-note">Why it matters: tokens without expiration can remain valid indefinitely.<br />Fix: add and enforce an <code>exp</code> claim.</p>
+  </div>;
+}
 
 export default function Home() {
   return <>
-    <section className="relative overflow-hidden border-b border-line"><div className="grid-bg absolute inset-0" /><div className="relative mx-auto grid max-w-7xl gap-16 px-6 pb-24 pt-20 sm:px-10 sm:pb-32 sm:pt-28 lg:grid-cols-[1.15fr_.85fr] lg:items-center">
-      <div><div className="mb-10 flex items-center gap-3 font-mono text-xs uppercase tracking-[.18em] text-muted"><span className="h-2 w-2 rounded-full bg-lime shadow-[0_0_16px_rgba(138,215,255,.8)]" />Open-source identity tooling<span className="text-line">/</span><span>v0.9.4</span></div><div className="max-w-3xl"><h1 className="text-5xl font-medium leading-[.98] tracking-[-.07em] text-ink sm:text-7xl">Catch identity mistakes <span className="text-lime">before production.</span></h1><p className="mt-8 max-w-2xl text-lg leading-8 text-muted sm:text-xl">AuthLint is a fast, framework-agnostic CLI for validating JWTs and linting OAuth, OIDC, authorization, and session policies locally and in CI—so identity misconfigurations become actionable feedback, not production incidents.</p><div className="mt-10 flex flex-wrap gap-3"><Link className="rounded-md bg-lime px-6 py-3.5 text-sm font-semibold text-[#091120] transition hover:bg-[#b4e9ff]" href="/docs/getting-started">Get started <span aria-hidden="true">↗</span></Link><a className="rounded-md border border-line px-6 py-3.5 text-sm font-semibold text-ink transition hover:border-muted" href="https://github.com/authlint/authlint">View on GitHub <span aria-hidden="true">↗</span></a></div></div></div>
-      <div className="rounded-xl border border-line bg-panel/90 p-5 shadow-[0_20px_80px_rgba(24,103,180,.14)]"><div className="flex items-center justify-between border-b border-line pb-4 font-mono text-[10px] uppercase tracking-[.15em] text-muted"><span>policy report</span><span className="text-warning">4 findings</span></div><div className="mt-2"><div className="report-row"><span className="text-lime">✓</span><span className="text-ink">Signature verified</span><span className="text-muted">JWT002</span></div><div className="report-row"><span className="text-lime">✓</span><span className="text-ink">Issuer matched</span><span className="text-muted">JWT008</span></div><div className="report-row"><span className="text-lime">✓</span><span className="text-ink">Audience matched</span><span className="text-muted">JWT009</span></div><div className="report-row"><span className="text-warning">!</span><span className="text-ink">Missing exp claim</span><span className="text-warning">JWT010</span></div></div><div className="mt-5 flex items-center justify-between rounded-md bg-[#0a1220] px-3 py-2 font-mono text-[11px]"><span className="text-muted">exit code</span><span className="text-warning">2</span></div></div>
-      <div className="mt-20 grid max-w-5xl grid-cols-2 gap-8 border-t border-line pt-6 text-sm sm:grid-cols-4"><div><div className="font-mono text-lime">01</div><div className="mt-2 text-muted">JWT validation</div></div><div><div className="font-mono text-lime">Go</div><div className="mt-2 text-muted">Fast native binary</div></div><div><div className="font-mono text-lime">MIT</div><div className="mt-2 text-muted">Open source</div></div><div><div className="font-mono text-lime">CI</div><div className="mt-2 text-muted">Stable exit codes</div></div></div>
-    </div></section>
+    <section className="border-b border-line bg-[#f0fafb]">
+      <div className="mx-auto grid max-w-7xl gap-14 px-6 py-20 sm:px-10 sm:py-28 lg:grid-cols-[.92fr_1.08fr] lg:items-center lg:gap-20">
+        <div>
+          <h1 className="max-w-2xl text-5xl font-semibold leading-[.98] tracking-[-.065em] text-ink sm:text-7xl">Identity security linting for <span className="text-signal">local development and CI.</span></h1>
+          <p className="mt-7 max-w-xl text-lg leading-8 text-muted sm:text-xl">Find JWT and identity policy mistakes before they reach production.</p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link className="bg-signal px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#087e9c]" href="/docs/getting-started">Get started</Link>
+            <Link className="border border-ink px-6 py-3.5 text-sm font-semibold text-ink transition hover:bg-panel" href="/rules">View the rules</Link>
+          </div>
+        </div>
+        <EvidenceReport />
+      </div>
+    </section>
 
-    <section className="mx-auto grid max-w-7xl gap-12 px-6 py-24 sm:px-10 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:py-32"><SectionHeading eyebrow="A useful failure" title="Make identity policy visible in the terminal." copy="AuthLint keeps the first feedback loop close to the code. No hosted service, account, or framework integration required." /><CodeBlock title="terminal" language="sh" code={`$ authlint --token-file ./token.jwt --config ./authlint.json\n\n  ✓  Signature verified\n  ✓  Issuer matched\n  ✓  Audience matched\n  ✗  Missing exp claim\n\n  Exit code: 2`} /></section>
+    <section className="border-b border-line">
+      <div className="mx-auto max-w-7xl px-6 py-12 sm:px-10 lg:py-16">
+        <div className="workflow-grid">
+          <div className="workflow-step"><div className="workflow-number">1.</div><h2>Input</h2><p>Provide the identity artifact and policy.</p><code>token.jwt<br />authlint.json</code></div>
+          <div className="workflow-arrow"><Arrow /></div>
+          <div className="workflow-step"><div className="workflow-number">2.</div><h2>Inspect</h2><p>Lint JWT and identity policies locally.</p><code>$ authlint --token-file token.jwt<br />--config authlint.json</code></div>
+          <div className="workflow-arrow"><Arrow /></div>
+          <div className="workflow-step"><div className="workflow-number">3.</div><h2>Gate</h2><p>Use the results as evidence in CI.</p><code>exit status: 2<br /># fails the build</code></div>
+        </div>
+      </div>
+    </section>
 
-    <section className="border-y border-line bg-panel/60"><div className="mx-auto max-w-7xl px-6 py-24 sm:px-10 lg:py-32"><SectionHeading eyebrow="Why AuthLint" title="A small tool with a clear contract." copy="Secure defaults, actionable diagnostics, and predictable behavior for local development and CI." /><div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3"><FeatureCard number="01" title="Fast Go binary" copy="A focused native CLI that keeps feedback local and quick." /><FeatureCard number="02" title="Framework agnostic" copy="Validate the identity policy around any stack or provider." /><FeatureCard number="03" title="Actionable findings" copy="Every finding explains what is wrong, why it matters, and how to remediate it." /><FeatureCard number="04" title="Human or JSON output" copy="Readable terminal feedback for humans; structured findings for automation." /><FeatureCard number="05" title="Stable CI exit codes" copy="0 success, 1 warnings, 2 validation failures, 3 configuration or runtime errors." /><FeatureCard number="06" title="Secure defaults" copy="Explicit network behavior and conservative algorithm and clock-skew policies." /></div></div></section>
+    <section className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-28">
+      <div className="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end"><SectionHeading eyebrow="Rules" title="Concrete checks, visible findings." copy="Each rule names the assumption being tested and points toward a practical fix." /><Link className="shrink-0 text-sm font-semibold text-signal hover:underline" href="/rules">Browse all rules</Link></div>
+      <div className="overflow-x-auto border-y border-ink"><table className="rule-table"><thead><tr><th>Rule</th><th>Finding</th><th>Severity</th><th>Fix</th></tr></thead><tbody>{rules.map(([id, finding, severity, fix]) => <tr key={id}><td className="font-mono font-semibold text-signal">{id}</td><td>{finding}</td><td><span className={severity === "High" ? "severity-high" : "severity-medium"}>{severity}</span></td><td className="text-muted">{fix}</td></tr>)}</tbody></table></div>
+    </section>
 
-    <section className="mx-auto max-w-7xl px-6 py-24 sm:px-10 lg:py-32"><div className="grid gap-16 lg:grid-cols-[.8fr_1.2fr]"><SectionHeading eyebrow="Core JWT rules" title="The checks that ship today." copy="AuthLint makes the most important JWT assumptions explicit: who signed the token, where it can be used, which algorithms are trusted, and how long it remains valid." /><div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{checks.map(([rule, check]) => <div className="flex items-center gap-4 border-b border-line py-4 text-base text-ink" key={rule}><span className="font-mono text-xs text-lime">{rule}</span>{check}</div>)}</div></div></section>
+    <section className="border-y border-line bg-panel">
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 sm:px-10 lg:grid-cols-[.7fr_1.3fr] lg:items-start lg:py-24">
+        <SectionHeading eyebrow="Install" title="Keep the feedback loop close to the code." copy="AuthLint runs locally, without an account or hosted service. Bring the same policy into GitHub Actions when you are ready." />
+        <div className="grid gap-8 sm:grid-cols-2"><div><div className="font-mono text-xs uppercase tracking-[.14em] text-muted">Build from source</div><pre className="install-code"><code>go build -o bin/authlint ./cmd/authlint{`\n\n`}bin/authlint --token-file token.jwt \{`\n`}  --config authlint.json</code></pre></div><div><div className="font-mono text-xs uppercase tracking-[.14em] text-muted">GitHub Actions</div><pre className="install-code"><code>{`- uses: authlint/authlint@v0.9.4\n  with:\n    token-file: token.jwt\n    config: authlint.json`}</code></pre></div></div>
+      </div>
+    </section>
 
-    <section className="border-y border-line"><div className="mx-auto grid max-w-7xl gap-16 px-6 py-24 sm:px-10 lg:grid-cols-[.8fr_1.2fr] lg:py-32"><SectionHeading eyebrow="Install" title="Start with a token and a policy." copy="Download a release binary or build AuthLint from source. Your token and key material stay in your environment." /><div><CodeBlock title="build from source" language="sh" code={`go build -o bin/authlint ./cmd/authlint\n\nbin/authlint --token-file ./token.jwt \\\n  --config ./authlint.json`} /><div className="mt-4 grid gap-3 sm:grid-cols-3"><a href="https://github.com/authlint/authlint/releases" className="rounded-xl border border-line bg-panel p-4 text-sm text-ink transition hover:border-muted"><span className="font-mono text-lime">01</span><span className="mt-3 block">Release binaries ↗</span></a><a href="https://go.dev/" className="rounded-xl border border-line bg-panel p-4 text-sm text-ink transition hover:border-muted"><span className="font-mono text-lime">02</span><span className="mt-3 block">Go build ↗</span></a><div className="rounded-xl border border-dashed border-line bg-panel/40 p-4 text-sm text-muted"><span className="font-mono text-lime">03</span><span className="mt-3 block">Homebrew — coming later</span></div></div></div></div></section>
+    <section className="bg-[#fff8e8]">
+      <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-28">
+      <div className="grid gap-12 lg:grid-cols-[.7fr_1.3fr]"><SectionHeading eyebrow="Project" title="An open-source instrument for identity reviews." copy="AuthLint is framework agnostic, MIT licensed, and designed to make authentication and authorization assumptions reviewable in local development and CI." /><div className="border-t border-line"><div className="project-row"><span>Current release</span><strong>v0.9.4</strong></div><div className="project-row"><span>License</span><strong>MIT</strong></div><div className="project-row"><span>Runtime</span><strong>Go binary</strong></div><div className="project-row"><span>Automation</span><strong>GitHub Action + SARIF</strong></div><div className="project-row"><span>Next milestone</span><strong>v1.0 stable core contracts</strong></div></div></div>
+      </div>
+    </section>
 
-    <section className="mx-auto max-w-7xl px-6 py-24 sm:px-10 lg:py-32"><div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end"><SectionHeading eyebrow="Roadmap" title="From JWTs to identity systems." copy="The roadmap is directional. Adoption, feedback, and security research shape the sequencing." /><Link href="/roadmap" className="shrink-0 text-sm font-semibold text-lime hover:underline">View the full roadmap ↗</Link></div><div className="mt-14 grid gap-3 md:grid-cols-4">{roadmap.map((item) => <div key={item.version} className="rounded-2xl border border-line bg-panel p-5"><div className="flex items-center justify-between font-mono text-xs text-muted"><span>{item.version}</span><span className={item.state === "released" ? "text-lime" : "text-muted"}>{item.state}</span></div><div className="mt-12 text-lg text-ink">{item.label}</div></div>)}</div></section>
-
-    <section className="border-t border-line bg-lime text-[#11120f]"><div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-20 sm:px-10 lg:flex-row lg:items-end lg:justify-between lg:py-24"><div><div className="font-mono text-xs uppercase tracking-[.18em] text-[#4d6223]">Make the next identity review boring</div><h2 className="mt-5 max-w-2xl text-4xl font-medium tracking-[-.05em] sm:text-6xl">Ship policies with confidence.</h2></div><div className="flex flex-wrap gap-3"><a href="https://github.com/authlint/authlint" className="rounded-full bg-[#11120f] px-6 py-3.5 text-sm font-semibold text-lime">Star on GitHub ↗</a><Link href="/docs" className="rounded-full border border-[#718c35] px-6 py-3.5 text-sm font-semibold">Read the docs ↗</Link></div></div></section>
+    <section className="border-t border-ink bg-ink text-white"><div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-16 sm:px-10 lg:flex-row lg:items-end lg:justify-between lg:py-20"><div><h2 className="max-w-2xl text-4xl font-semibold leading-none tracking-[-.055em] sm:text-6xl">Make identity policy inspectable.</h2><p className="mt-5 max-w-xl text-base leading-7 text-[#b5c0bf]">Start with a token, see the finding, and carry the same evidence into CI.</p></div><div className="flex flex-wrap gap-3"><a href="https://github.com/authlint/authlint" className="bg-signal px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#087e9c]">Star on GitHub</a><Link href="/docs" className="border border-[#71807e] px-6 py-3.5 text-sm font-semibold text-white transition hover:border-white">Read the docs</Link></div></div></section>
   </>;
 }
