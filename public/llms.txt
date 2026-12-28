@@ -37,6 +37,7 @@ AuthLint helps developers find authentication, authorization, and identity mista
 - [JWT validation in CI](https://authlint.dev/blog/jwt-validation-in-ci)
 - [What does an invalid JWT audience mean?](https://authlint.dev/blog/invalid-jwt-audience)
 - [OAuth redirect URI security](https://authlint.dev/blog/oauth-redirect-uri-security)
+- [How to validate a JWT in Go](https://authlint.dev/blog/how-to-validate-jwt-in-go)
 
 ## Trust and scope
 
