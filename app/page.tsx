@@ -39,7 +39,7 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="border-b border-line">
+    <section className="border-b border-line bg-[#fff8ea]">
       <div className="mx-auto max-w-7xl px-6 py-12 sm:px-10 lg:py-16">
         <div className="workflow-grid">
           <div className="workflow-step"><div className="workflow-number">1.</div><h2>Input</h2><p>Provide the identity artifact and policy.</p><code>token.jwt<br />authlint.json</code></div>
@@ -63,7 +63,7 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="bg-sand">
+    <section className="border-t border-[#d7b77c] bg-sand">
       <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-28">
       <div className="grid gap-12 lg:grid-cols-[.7fr_1.3fr]"><SectionHeading eyebrow="Project" title="An open-source instrument for identity reviews." copy="AuthLint is framework agnostic, MIT licensed, and designed to make authentication and authorization assumptions reviewable in local development and CI." /><div className="border-t border-line"><div className="project-row"><span>Current release</span><strong>v0.9.5</strong></div><div className="project-row"><span>License</span><strong>MIT</strong></div><div className="project-row"><span>Runtime</span><strong>Go binary</strong></div><div className="project-row"><span>Automation</span><strong>GitHub Action + SARIF</strong></div><div className="project-row"><span>Next milestone</span><strong>v1.0 stable core contracts</strong></div></div></div>
       </div>
