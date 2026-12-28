@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   applicationName: "AuthLint",
   alternates: { canonical: "https://authlint.dev", types: { "application/rss+xml": "https://authlint.dev/blog/feed.xml" } },
   keywords: ["JWT validation", "JWT security", "OAuth security", "OIDC", "identity security", "authentication security", "CI security", "Go CLI"],
-  openGraph: { type: "website", url: "https://authlint.dev", siteName: "AuthLint", title: "AuthLint | Identity security linting for CI", description: "Find JWT, OAuth, OIDC, authorization, and session security mistakes before production." },
-  twitter: { card: "summary_large_image", title: "AuthLint | Identity security linting for CI", description: "Find identity security mistakes before production." },
+  openGraph: { type: "website", url: "https://authlint.dev", siteName: "AuthLint", title: "AuthLint | Identity security linting for CI", description: "Find JWT, OAuth, OIDC, authorization, and session security mistakes before production.", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "AuthLint identity security linting" }] },
+  twitter: { card: "summary_large_image", title: "AuthLint | Identity security linting for CI", description: "Find identity security mistakes before production.", images: ["/opengraph-image"] },
   robots: { index: true, follow: true }
 };
 
