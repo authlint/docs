@@ -411,6 +411,49 @@ export const blogPosts: readonly BlogPost[] = [
     ]
   },
   {
+    slug: "jwt-validation-github-actions",
+    title: "How to validate JWTs in GitHub Actions safely",
+    description: "A safe GitHub Actions pattern for validating JWTs with AuthLint, sanitized fixtures, CI secrets, stable exit codes, and SARIF results.",
+    date: "2026-12-29",
+    updated: "2026-12-29",
+    readingTime: "6 min read",
+    category: "JWT security in CI",
+    keywords: ["JWT GitHub Actions", "validate JWT in CI", "JWT secrets GitHub Actions", "JWT SARIF", "AuthLint GitHub Action"],
+    answer: "The safest GitHub Actions JWT check keeps policy and public verification keys reviewable, supplies only a short-lived or sanitized token through the runner's secret manager, pins the AuthLint Action to a release, and treats the exit code and SARIF result as the review evidence.",
+    sections: [
+      {
+        heading: "Keep the trust boundary explicit",
+        paragraphs: ["A CI job should not discover its validation policy from the token it is checking. Commit the expected issuer, audience, allowed algorithms, required claims, and a trusted JWKS source as reviewable configuration. Keep tokens, private keys, and client secrets out of the repository."],
+        bullets: ["Use a sanitized non-production token for deterministic pull-request checks.", "Use a CI-managed secret only when the check genuinely needs a live token.", "Prefer a local JWKS file for hermetic tests; use a remote HTTPS JWKS URL deliberately.", "Never let jku or x5u in a token choose the verification key source."]
+      },
+      {
+        heading: "Pin the Action and pass the token safely",
+        paragraphs: ["Pin AuthLint to a release tag or commit that your repository has reviewed. The Action runs the validator on the GitHub runner; it does not send the token or policy to an AuthLint service."],
+        code: { title: "workflow.yml", language: "yaml", value: `- name: Validate identity token\n  uses: authlint/authlint@v0.9.5\n  with:\n    token: \${{ secrets.TEST_JWT }}\n    config: ./authlint.json\n    sarif-file: authlint-results.sarif` }
+      },
+      {
+        heading: "Use sanitized fixtures for pull requests",
+        paragraphs: ["A pull request should be testable from a fork without granting access to production credentials. Store a short-lived, non-production fixture only where your repository's threat model permits it, or use the credential-free demo to verify the workflow wiring. Never print the token, decode it into logs, or include it in an artifact."],
+        code: { title: "credential-free demo", language: "yaml", value: `- name: Run AuthLint fixture\n  uses: authlint/authlint@v0.9.5\n  with:\n    token-file: ./examples/invalid-none.jwt\n    config: ./examples/demo-policy.json\n    sarif-file: authlint-results.sarif` }
+      },
+      {
+        heading: "Let the exit code gate the change",
+        paragraphs: ["AuthLint returns 0 when validation succeeds, 1 for warnings, 2 for validation failures, and 3 for configuration or runtime errors. Those codes make the same policy useful as a local check and as a pull-request gate. If you need to upload SARIF after a finding, allow the validator step to finish and upload the report with an always condition before applying the final gate."],
+        bullets: ["Use JSON when another tool needs machine-readable findings.", "Use SARIF when the repository uses GitHub code-scanning results.", "Treat a configuration or runtime error as a separate operational failure.", "Keep the policy and representative fixture versioned so reviewers can reproduce the result locally."]
+      },
+      {
+        heading: "What a safe CI result should show",
+        paragraphs: ["A useful result tells the developer which rule failed, why the identity boundary matters, and what to change. It should not expose token contents or private material. AuthLint's job is to make the identity assumption reviewable while leaving runtime authentication in the application that owns it."],
+        code: { title: "local reproduction", language: "sh", value: `authlint --token-file ./fixtures/test.jwt \\\n  --config ./authlint.json --json` }
+      }
+    ],
+    faqs: [
+      { question: "Should a production JWT be committed to GitHub?", answer: "No. Use a sanitized non-production fixture for repeatable checks or pass a short-lived test token through GitHub's secret manager. Never commit production tokens, private keys, or client secrets." },
+      { question: "Does AuthLint send my token to a hosted service?", answer: "No. The CLI and GitHub Action run locally on the developer machine or GitHub runner. A policy can make an explicit remote JWKS request, but AuthLint does not require an AuthLint account or hosted analysis service." },
+      { question: "How should I publish JWT findings in GitHub Actions?", answer: "Use AuthLint's SARIF output and upload it with the repository's code-scanning workflow when that is appropriate. Keep the token and policy contents out of logs and artifacts, and preserve the validator exit code as the gate." }
+    ]
+  },
+  {
     slug: "jwt-clock-skew",
     title: "What is JWT clock skew and how much should you allow?",
     description: "Understand why clock skew causes JWT expiry failures, how much tolerance is reasonable, and why a large grace period weakens token lifetime checks.",

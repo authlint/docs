@@ -38,6 +38,7 @@ AuthLint helps developers find authentication, authorization, and identity mista
 - [What does an invalid JWT audience mean?](https://authlint.dev/blog/invalid-jwt-audience)
 - [OAuth redirect URI security](https://authlint.dev/blog/oauth-redirect-uri-security)
 - [How to validate a JWT in Go](https://authlint.dev/blog/how-to-validate-jwt-in-go)
+- [How to validate JWTs in GitHub Actions safely](https://authlint.dev/blog/jwt-validation-github-actions)
 - [JWT security checklist](https://authlint.dev/blog/jwt-security-checklist)
 - [What is JWT clock skew and how much should you allow?](https://authlint.dev/blog/jwt-clock-skew)
 
