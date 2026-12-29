@@ -409,6 +409,52 @@ export const blogPosts: readonly BlogPost[] = [
       { question: "Is a signed JWT automatically safe?", answer: "No. A valid signature shows that a trusted key signed the token, but the token can still be for the wrong issuer, audience, algorithm, or time window." },
       { question: "Should I test JWT security in CI?", answer: "Yes. Run sanitized representative tokens and policy files in pull requests and before releases so changes to issuers, audiences, algorithms, or lifetimes remain reviewable." }
     ]
+  },
+  {
+    slug: "jwt-clock-skew",
+    title: "What is JWT clock skew and how much should you allow?",
+    description: "Understand why clock skew causes JWT expiry failures, how much tolerance is reasonable, and why a large grace period weakens token lifetime checks.",
+    date: "2026-12-28",
+    updated: "2026-12-28",
+    readingTime: "5 min read",
+    category: "JWT troubleshooting",
+    keywords: ["JWT clock skew", "JWT expiration leeway", "JWT expired token", "JWT clock tolerance", "JWT validation time"],
+    answer: "JWT clock skew is the small difference between the clocks that issue and validate a token. Allow only a documented, bounded tolerance—often a small number of seconds—then enforce exp normally. A large grace period can make an expired token usable for much longer than intended.",
+    sections: [
+      {
+        heading: "Why clock skew causes JWT failures",
+        paragraphs: ["JWT expiration is evaluated using time on more than one system: the issuer creates the exp claim, and the API checks it using its own clock. Small differences caused by network delay, clock synchronization, or scheduling can make a token appear expired slightly earlier than the issuer expected."],
+        bullets: ["Keep hosts synchronized with a trusted time source.", "Treat clock tolerance as a narrow compatibility allowance, not a second lifetime.", "Record the configured value so reviewers can see the security tradeoff."]
+      },
+      {
+        heading: "How much tolerance is reasonable?",
+        paragraphs: ["There is no universal number for every deployment, but the tolerance should be small relative to the token lifetime and the system's measured clock drift. A value such as 30 seconds may be reasonable for a controlled environment; the right value should come from operational evidence, not from suppressing an expiry failure."],
+        code: { title: "authlint.json", language: "json", value: `{
+  "issuer": "https://issuer.example.com/",
+  "audiences": ["orders-api"],
+  "jwks_file": "./jwks.json",
+  "allowed_algorithms": ["RS256"],
+  "required": {"exp": true, "iss": true, "aud": true},
+  "clock_skew_seconds": 30
+}` }
+      },
+      {
+        heading: "Why a large grace period is risky",
+        paragraphs: ["Clock skew is applied around time-based validation. If the allowance is too large, a token can remain accepted after its intended expiry, extending the window in which a stolen or replayed token can be used. It can also hide clock-synchronization problems that should be fixed at the infrastructure layer."],
+        bullets: ["Do not use clock skew to make long-lived tokens seem reliable.", "Do not make the allowance larger than the operational problem requires.", "Prefer shorter token lifetimes when replay exposure matters.", "Alert on repeated expiry failures instead of continually increasing tolerance."]
+      },
+      {
+        heading: "Test the boundary in CI",
+        paragraphs: ["Keep sanitized fixtures close to the policy and test tokens just before expiry, just after expiry, and outside the allowed tolerance. This makes the boundary explicit and prevents a future configuration change from silently turning expiry into a best-effort check."],
+        code: { title: "CI", language: "sh", value: `authlint --token-file ./fixtures/near-expiry.jwt \\
+  --config ./authlint.json --json` }
+      }
+    ],
+    faqs: [
+      { question: "Does clock skew make an expired JWT valid forever?", answer: "No. It should be a bounded tolerance around the expiry check. The risk comes from configuring the tolerance so large that it materially extends the token's intended lifetime." },
+      { question: "Should I disable exp validation when clocks are unreliable?", answer: "No. Fix clock synchronization and use a small documented tolerance. Disabling expiry removes an important limit on token replay." },
+      { question: "What is a good default for JWT clock skew?", answer: "Use the smallest value supported by measured clock drift and normal request delay in your environment. A small value such as 30 seconds can be a starting point, but it should be reviewed rather than treated as universal." }
+    ]
   }
 ];
 

@@ -39,6 +39,7 @@ AuthLint helps developers find authentication, authorization, and identity mista
 - [OAuth redirect URI security](https://authlint.dev/blog/oauth-redirect-uri-security)
 - [How to validate a JWT in Go](https://authlint.dev/blog/how-to-validate-jwt-in-go)
 - [JWT security checklist](https://authlint.dev/blog/jwt-security-checklist)
+- [What is JWT clock skew and how much should you allow?](https://authlint.dev/blog/jwt-clock-skew)
 
 ## Trust and scope
 
